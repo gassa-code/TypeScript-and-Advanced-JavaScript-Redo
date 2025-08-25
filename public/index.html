@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeScript E-commerce System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shopping-bag"></i>
+                    <h1>TypeScript E-commerce</h1>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn active" data-section="products">
+                        <i class="fas fa-store"></i>
+                        Products
+                    </button>
+                    <button class="nav-btn" data-section="categories">
+                        <i class="fas fa-tags"></i>
+                        Categories
+                    </button>
+                    <button class="nav-btn" data-section="calculator">
+                        <i class="fas fa-calculator"></i>
+                        Calculator
+                    </button>
+                    <button class="nav-btn" data-section="demo">
+                        <i class="fas fa-play"></i>
+                        Demo
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Products Section -->
+            <section id="products" class="section active">
+                <div class="section-header">
+                    <h2>Product Catalog</h2>
+                    <div class="search-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search products...">
+                        </div>
+                        <select id="sortSelect">
+                            <option value="">Sort by...</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="title-asc">Name: A to Z</option>
+                            <option value="title-desc">Name: Z to A</option>
+                            <option value="rating-desc">Rating: High to Low</option>
+                        </select>
+                        <button id="loadProductsBtn" class="btn btn-primary">
+                            <i class="fas fa-refresh"></i>
+                            Load Products
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Results per page:</label>
+                        <select id="limitSelect">
+                            <option value="10">10</option>
+                            <option value="20" selected>20</option>
+                            <option value="30">30</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Page:</label>
+                        <div class="pagination-controls">
+                            <button id="prevPageBtn" class="btn btn-secondary" disabled>
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span id="pageInfo">Page 1</span>
+                            <button id="nextPageBtn" class="btn btn-secondary">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="loadingSpinner" class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Loading products...</p>
+                </div>
+
+                <div id="productsGrid" class="products-grid"></div>
+                
+                <div id="productModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Product Details</h3>
+                            <button class="modal-close">&times;</button>
+                        </div>
+                        <div id="productDetails" class="modal-body"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section id="categories" class="section">
+                <div class="section-header">
+                    <h2>Product Categories</h2>
+                    <button id="loadCategoriesBtn" class="btn btn-primary">
+                        <i class="fas fa-refresh"></i>
+                        Load Categories
+                    </button>
+                </div>
+                <div id="categoriesGrid" class="categories-grid"></div>
+            </section>
+
+            <!-- Calculator Section -->
+            <section id="calculator" class="section">
+                <div class="section-header">
+                    <h2>Price Calculator</h2>
+                    <p>Calculate discounts and taxes for your products</p>
+                </div>
+
+                <div class="calculator-container">
+                    <div class="calculator-card">
+                        <h3>Discount Calculator</h3>
+                        <div class="form-group">
+                            <label for="discountPrice">Original Price ($)</label>
+                            <input type="number" id="discountPrice" placeholder="100.00" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="discountPercentage">Discount Percentage (%)</label>
+                            <input type="number" id="discountPercentage" placeholder="15" min="0" max="100" step="0.1">
+                        </div>
+                        <button id="calculateDiscountBtn" class="btn btn-primary">
+                            <i class="fas fa-calculator"></i>
+                            Calculate Discount
+                        </button>
+                        <div id="discountResult" class="result"></div>
+                    </div>
+
+                    <div class="calculator-card">
+                        <h3>Tax Calculator</h3>
+                        <div class="form-group">
+                            <label for="taxPrice">Price ($)</label>
+                            <input type="number" id="taxPrice" placeholder="85.00" min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="taxCategory">Category</label>
+                            <select id="taxCategory">
+                                <option value="beauty">Beauty (4.75% tax)</option>
+                                <option value="groceries">Groceries (3% tax)</option>
+                                <option value="electronics">Electronics (4.75% tax)</option>
+                                <option value="clothing">Clothing (4.75% tax)</option>
+                                <option value="furniture">Furniture (4.75% tax)</option>
+                            </select>
+                        </div>
+                        <button id="calculateTaxBtn" class="btn btn-primary">
+                            <i class="fas fa-calculator"></i>
+                            Calculate Tax
+                        </button>
+                        <div id="taxResult" class="result"></div>
+                    </div>
+                </div>
+
+                <div class="bulk-calculator">
+                    <h3>Bulk Calculator</h3>
+                    <div class="bulk-inputs">
+                        <div class="bulk-item">
+                            <input type="number" placeholder="Price" class="bulk-price" min="0" step="0.01">
+                            <input type="number" placeholder="Discount %" class="bulk-discount" min="0" max="100">
+                            <select class="bulk-category">
+                                <option value="beauty">Beauty</option>
+                                <option value="groceries">Groceries</option>
+                                <option value="electronics">Electronics</option>
+                            </select>
+                            <button class="remove-bulk-item btn btn-danger">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bulk-controls">
+                        <button id="addBulkItemBtn" class="btn btn-secondary">
+                            <i class="fas fa-plus"></i>
+                            Add Item
+                        </button>
+                        <button id="calculateBulkBtn" class="btn btn-primary">
+                            <i class="fas fa-calculator"></i>
+                            Calculate All
+                        </button>
+                    </div>
+                    <div id="bulkResult" class="result"></div>
+                </div>
+            </section>
+
+            <!-- Demo Section -->
+            <section id="demo" class="section">
+                <div class="section-header">
+                    <h2>System Demo</h2>
+                    <p>Watch the TypeScript backend in action</p>
+                </div>
+
+                <div class="demo-controls">
+                    <button id="runFullDemoBtn" class="btn btn-primary">
+                        <i class="fas fa-play"></i>
+                        Run Full Demo
+                    </button>
+                    <button id="testErrorHandlingBtn" class="btn btn-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Test Error Handling
+                    </button>
+                    <button id="clearConsoleBtn" class="btn btn-secondary">
+                        <i class="fas fa-eraser"></i>
+                        Clear Console
+                    </button>
+                </div>
+
+                <div id="demoConsole" class="demo-console">
+                    <div class="console-header">
+                        <i class="fas fa-terminal"></i>
+                        Console Output
+                    </div>
+                    <div id="consoleOutput" class="console-output">
+                        <div class="console-line">
+                            <span class="console-prompt">></span>
+                            <span class="console-text">Ready to run demonstrations...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Error Toast -->
+    <div id="errorToast" class="toast toast-error">
+        <div class="toast-content">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="errorMessage"></span>
+        </div>
+        <button class="toast-close">&times;</button>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="successToast" class="toast toast-success">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="successMessage"></span>
+        </div>
+        <button class="toast-close">&times;</button>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
